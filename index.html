@@ -43,15 +43,17 @@ try{
 
 :root{
   --bg:#f4f7f5; --card:#ffffff; --soft:#eef4f1; --text:#1c2b27; --muted:#62756f;
-  --primary:#0f766e; --primary-2:#14a394; --on-primary:#ffffff; --accent:#b45309;
-  --done-1:#16a34a; --done-2:#0f766e; --border:#dfe8e4; --shadow:0 4px 14px rgba(15,118,110,.10);
+  --primary:#0f766e; --primary-2:#14a394; --on-primary:#ffffff; --accent:#8a6410; --gold:#c9a24a;
+  --moon:#f6dc8c; --moon-o:.5; --ring:rgba(201,162,74,.65);
+  --done-1:#0d7f5c; --done-2:#0f766e; --border:#dfe8e4; --shadow:0 4px 14px rgba(15,118,110,.10);
   --nav-h:62px; --gut:clamp(12px,3.2vw,28px); --scale:1; --hdr-h:48px;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 :root[data-theme="dark"]{
   --bg:#0e1514; --card:#162220; --soft:#1b2b28; --text:#e6f0ed; --muted:#93a8a2;
-  --primary:#2dd4bf; --primary-2:#14b8a6; --on-primary:#06201c; --accent:#f0b44c;
-  --done-1:#15803d; --done-2:#0f766e; --border:#23332f; --shadow:0 4px 14px rgba(0,0,0,.35);
+  --primary:#2dd4bf; --primary-2:#14b8a6; --on-primary:#06201c; --accent:#e2bb62; --gold:#e2bb62;
+  --moon:#06201c; --moon-o:.16; --ring:rgba(6,32,28,.28);
+  --done-1:#0d7f5c; --done-2:#0f766e; --border:#23332f; --shadow:0 4px 14px rgba(0,0,0,.35);
 }
 :root[data-fs="sm"]{--scale:.9}:root[data-fs="md"]{--scale:1}:root[data-fs="lg"]{--scale:1.15}:root[data-fs="xl"]{--scale:1.32}
 
@@ -87,6 +89,8 @@ main{padding:12px var(--gut) 10px;max-width:780px;margin:0 auto;outline:none}
 .card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:1.15rem;padding:1rem 1.05rem 1.05rem;margin:0 0 14px;box-shadow:var(--shadow);transition:background .3s,color .3s}
 .card-top{display:flex;align-items:center;justify-content:space-between;min-height:1.8rem;margin-bottom:.1rem}
 .card .cat{font-size:.74rem;color:var(--primary);font-weight:700}
+.fav{border:none;background:none;color:var(--muted);width:2rem;height:2rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-inline-start:auto}
+.fav svg{width:1.2rem;height:1.2rem}.fav.on{color:#e11d48}.fav.on svg .f{fill-opacity:1}.fav.on svg path:not(.f){fill:none}
 .card .txt{font-family:'Amiri','Cairo',serif;font-size:clamp(1.3rem,1.1rem + .7vw,1.85rem);line-height:2.15;margin:0 0 .6rem;white-space:pre-line;text-align:justify;text-align-last:right;overflow-wrap:anywhere}
 .card .ref{font-size:.8rem;color:var(--muted);margin:-.2rem 0 .6rem}
 .card .virtue{font-size:.9rem;color:var(--muted);background:var(--soft);border-radius:.8rem;padding:.55rem .75rem;margin:0 0 .85rem;line-height:1.8}
@@ -96,6 +100,7 @@ main{padding:12px var(--gut) 10px;max-width:780px;margin:0 auto;outline:none}
 .count-btn:active{transform:scale(.94)}
 .card.done{background:linear-gradient(135deg,var(--done-1),var(--done-2));border-color:transparent;color:#fff}
 .card.done .cat,.card.done .rep,.card.done .ref{color:#d7fff3}.card.done .virtue{background:rgba(255,255,255,.16);color:#eafff8}.card.done .count-btn{background:rgba(255,255,255,.22);box-shadow:none;font-size:1.05rem;color:#fff;cursor:default}
+.card.done .fav{color:#d7fff3}.card.done .fav.on{color:#fff}
 
 /* ===== القرآن الكريم ===== */
 .quran-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -216,7 +221,7 @@ svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 
 .updatebar{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + var(--safe-b) + 12px);background:#0b3d38;color:#fff;border-radius:999px;padding:.5rem .6rem .5rem 1rem;display:flex;align-items:center;gap:.8rem;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw}
 .updatebar button{border:none;background:#fff;color:#0b3d38;border-radius:999px;padding:.4rem .95rem;font-weight:700;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:.5rem 1.1rem;border-radius:99px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);transform:translateX(-50%) translateY(20px);background:#0b2b27;color:#fff;padding:.5rem 1.1rem;border-radius:99px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:90vw;text-align:center}
 .toast.show{opacity:.94;transform:translateX(-50%)}
 /* ===== التلاوة والتفسير ===== */
 .quran-text .ayah{cursor:pointer}
@@ -236,6 +241,16 @@ svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 .celebrate .cel-sub{margin:.2rem 0 .9rem}
 .cel-dua{font-family:'Amiri','Cairo',serif;font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);line-height:2.1;background:var(--soft);border-radius:1rem;padding:.9rem 1rem;margin:0 0 1rem;color:var(--text)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== أجواء الجمعة: تُفعَّل تلقائياً يوم الجمعة فقط =====
+   نفس ألوان التطبيق (الأخضر والخلفيات) ولمسات ذهبية فقط: حلقة حول الكارت + هلال + بانر.
+   ألوان الذهبي معرّفة في المتغيرات (--gold / --moon / --ring) لكل وضع فاتح وداكن */
+:root[data-fri] .hero{position:relative;overflow:hidden;box-shadow:var(--shadow),inset 0 0 0 1px var(--ring)}
+:root[data-fri] .hero::after{content:"";position:absolute;inset-inline-end:8px;top:6px;width:170px;height:120px;background:var(--moon);opacity:var(--moon-o);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='120' viewBox='0 0 170 120'%3E%3Cmask id='m'%3E%3Crect width='170' height='120' fill='white'/%3E%3Ccircle cx='124' cy='46' r='33' fill='black'/%3E%3C/mask%3E%3Cg fill='%23f3d27a'%3E%3Ccircle cx='104' cy='60' r='40' mask='url(%23m)'/%3E%3Cpath d='M150 19L151.6 24.4L157 26L151.6 27.6L150 33L148.4 27.6L143 26L148.4 24.4Z'/%3E%3Cpath d='M160 61.5L161.6 64.4L164.5 66L161.6 67.6L160 70.5L158.4 67.6L155.5 66L158.4 64.4Z'/%3E%3Cpath d='M24 19L25.6 22.4L29 24L25.6 25.6L24 29L22.4 25.6L19 24L22.4 22.4Z'/%3E%3Cpath d='M46 92L47.6 94.4L50 96L47.6 97.6L46 100L44.4 97.6L42 96L44.4 94.4Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='120' viewBox='0 0 170 120'%3E%3Cmask id='m'%3E%3Crect width='170' height='120' fill='white'/%3E%3Ccircle cx='124' cy='46' r='33' fill='black'/%3E%3C/mask%3E%3Cg fill='%23f3d27a'%3E%3Ccircle cx='104' cy='60' r='40' mask='url(%23m)'/%3E%3Cpath d='M150 19L151.6 24.4L157 26L151.6 27.6L150 33L148.4 27.6L143 26L148.4 24.4Z'/%3E%3Cpath d='M160 61.5L161.6 64.4L164.5 66L161.6 67.6L160 70.5L158.4 67.6L155.5 66L158.4 64.4Z'/%3E%3Cpath d='M24 19L25.6 22.4L29 24L25.6 25.6L24 29L22.4 25.6L19 24L22.4 22.4Z'/%3E%3Cpath d='M46 92L47.6 94.4L50 96L47.6 97.6L46 100L44.4 97.6L42 96L44.4 94.4Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+:root[data-fri] .hero>*{position:relative;z-index:1}
+.fri-banner{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:1.2rem;padding:.8rem 1rem;box-shadow:var(--shadow)}
+.fri-t{font-weight:700;color:var(--accent);font-size:1.05rem}.fri-s{margin-top:.3rem;line-height:1.8;font-size:.9rem}
+.fri-b{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap}.fri-b .btn{flex:1;min-width:9rem}
 </style>
 </head>
 <body>
@@ -264,6 +279,10 @@ svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 <script>
 'use strict';
 const INSTALL_REMIND_HOURS = 24;
+
+/* ===== الجمعة: التعريف مبكراً لأنه يُستخدم عند أول رسم للشاشة ===== */
+const FRIDAY_TEST = false;   /* غيّرها إلى true للمعاينة في أي يوم ثم أعدها false */
+const isFriday = () => FRIDAY_TEST || new Date().getDay() === 5;
 
 
 const ISTIADHA = 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ';
@@ -633,10 +652,10 @@ const REMS = {
 const remMin = t => { const [a, b] = t.split(':'); return +a * 60 + +b; };
 const remFired = () => store.get(REM_KEY, {}) || {};
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
-/* ===== تنبيه تأخّر الوِرد: عدد الأيام المتتالية الفائتة بعد آخر جزء أتممته ===== */
+/* ===== تنبيه تأخّر الوِرد: عدد الأيام المتتالية الفائتة بعد آخر يوم قرأتَ فيه من الورد أو أتممت جزءاً ===== */
 const WIRD_MISS_DAYS = 2, WIRD_MISS_MAX = 14;
 function wirdMissed() {
-  const d = state.wird && state.wird.day; if (!d) return 0;
+  const w0 = state.wird || {}, d = [w0.day, w0.act].filter(Boolean).sort().pop(); if (!d) return 0;   /* آخر يوم أتممتَ فيه جزءاً أو قرأتَ من الورد */
   const n = Math.round((new Date(today() + 'T00:00:00') - new Date(d + 'T00:00:00')) / 864e5) - 1;
   return n > 0 ? n : 0;
 }
@@ -648,14 +667,20 @@ function remItem(k) {
   if (k === 'w' && it && !it.on) { const m = wirdMissed(); if (m >= WIRD_MISS_DAYS && m <= WIRD_MISS_MAX) return { on:true, t:it.t }; }
   return it;
 }
-const remTitle = k => (k === 'w' && wirdLate()) ? 'وِردك تأخّر' : REMS[k].title;
-const remBody = k => (k === 'w' && wirdLate()) ? 'فاتك الوِرد ' + missTxt(wirdMissed()) + '، ارجع من الجزء ' + JUZ_NAMES[state.wird.juz - 1] + ' ولو بصفحات قليلة' : REMS[k].body;
+const remTitle = k => (k === 'w' && wirdLate()) ? 'وِردك تأخّر' : (k === 'm' && isFriday() && state.kahf !== today()) ? 'جمعة مباركة 🕌' : REMS[k].title;
+const remBody = k => {
+  if (k === 'w' && wirdLate()) return 'فاتك الوِرد ' + missTxt(wirdMissed()) + '، ارجع من الجزء ' + JUZ_NAMES[state.wird.juz - 1] + ' ولو بصفحات قليلة';
+  if (k === 'm' && isFriday() && state.kahf !== today()) return REMS.m.done() ? 'جمعة مباركة 🤍 لا تنسَ سورة الكهف' : 'جمعة مباركة 🤍 أذكار الصباح بانتظارك، ولا تنسَ سورة الكهف';
+  return REMS[k].body;
+};
+/* يوم الجمعة: يبقى تذكير الصباح مطلوباً حتى تقرأ سورة الكهف */
+const remDone = k => REMS[k].done() && !(k === 'm' && isFriday() && state.kahf !== today());
 function remDue(k, now) {
   const it = remItem(k); if (!it || !it.on) return false;
   const m = now.getHours() * 60 + now.getMinutes(), t = remMin(it.t);
   if (m < t || m > t + 240) return false;                       /* تُرسل خلال 4 ساعات من الموعد فقط */
   if (remFired()[k] === today()) return false;
-  return !REMS[k].done();
+  return !remDone(k);
 }
 async function showReminder(k) {
   const r = REMS[k];
@@ -683,7 +708,7 @@ function queueRemSync() { clearTimeout(remSyncT); remSyncT = setTimeout(syncRem,
 async function syncRem() {
   try {
     if (!('caches' in window)) return;
-    const data = { on: cfg.rem.on && notifOK(), items: { m:remItem('m'), e:remItem('e'), w:remItem('w') }, date: today(), fired: remFired(), done: { m:REMS.m.done(), e:REMS.e.done(), w:REMS.w.done() }, body: { m:remBody('m'), e:remBody('e'), w:remBody('w') }, title: { m:remTitle('m'), e:remTitle('e'), w:remTitle('w') } };
+    const data = { on: cfg.rem.on && notifOK(), items: { m:remItem('m'), e:remItem('e'), w:remItem('w') }, date: today(), fired: remFired(), done: { m:remDone('m'), e:remDone('e'), w:remDone('w') }, body: { m:remBody('m'), e:remBody('e'), w:remBody('w') }, title: { m:remTitle('m'), e:remTitle('e'), w:remTitle('w') } };
     const c = await caches.open('azkar-rem-v1');
     await c.put('rem.json', new Response(JSON.stringify(data), { headers:{ 'content-type':'application/json' } }));
   } catch (e) {}
@@ -990,10 +1015,12 @@ function trackReading() {
   const n = +ayahEls[ans].dataset.n, id = +ayahEls[ans].dataset.s || activeSurah;
   if (activeJuz) {                                          /* قراءة الورد تُحفظ في موضع الورد فقط */
     const w = state.wird;
+    if (w.act !== today()) { w.act = today(); clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400); setTimeout(() => { try { syncRem(); } catch (e) {} }, 900); }
     if (w.pos && w.pos.j === activeJuz && w.pos.s === id && w.pos.n === n) return;
     w.pos = { j:activeJuz, s:id, n };
     clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400); return;
   }
+  if (id === 18 && n >= 108) markKahf();
   if (state.reading[id] === n && state.lastRead && state.lastRead.surah === id && state.lastRead.ayah === n) return;
   state.reading[id] = n; state.lastRead = { surah:id, ayah:n, ts:Date.now() };
   clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400);
@@ -1271,6 +1298,7 @@ function renderHome() {
   }).join('');
   const lr = state.lastRead;
   $('#main').innerHTML = `<div class="home">
+    ${fridayBannerHTML()}
     <section class="card hero span2">
       <div class="date">${esc(dateStr)}</div>${hj ? `<div class="date">${esc(hj)}</div>` : ''}
       <div class="lbl">${nx.key === 'sunrise' ? 'الحدث القادم' : 'الصلاة القادمة'}</div>
@@ -1348,6 +1376,7 @@ document.addEventListener('click', e => {
     }
     case 'tab': setTab(b.dataset.id); break;
     case 'open-surah': openSurah(+b.dataset.id); break;
+    case 'kahf-done': markKahf(); render(); break;
     case 'resume': if (state.lastRead) openSurah(state.lastRead.surah); break;
     case 'retry-surah': if (activeSurah) { if (activeJuz) loadJuz(activeJuz, true); else loadSurah(activeSurah, true); } break;
     case 'juz-back': setTab('home'); break;
@@ -1617,8 +1646,24 @@ function celebrate(secId) {
     </div>`), 350);
 }
 
+/* ===== الجمعة: بانر وتتبّع قراءة سورة الكهف ===== */
+function applyFriday() { document.documentElement.toggleAttribute('data-fri', !!isFriday()); }
+function markKahf() {
+  if (!isFriday() || state.kahf === today()) return;
+  state.kahf = today(); clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400);
+  toast('تقبّل الله منك، أتممت سورة الكهف 🤍'); try { syncRem(); } catch (e) {}
+}
+function fridayBannerHTML() {
+  if (!isFriday()) return '';
+  const done = state.kahf === today();
+  return '<section class="fri-banner span2"><div class="fri-t">🕌 يوم الجمعة</div>' + (done
+    ? '<div class="fri-s">✅ قرأت سورة الكهف اليوم، تقبّل الله منك 🤍</div>'
+    : '<div class="fri-s">سورة الكهف نور ما بين الجمعتين، وأكثر من الصلاة على النبي ﷺ</div><div class="fri-b"><button class="btn" data-act="open-surah" data-id="18">افتح سورة الكهف</button><button class="btn ghost" data-act="kahf-done">أتممتها ✓</button></div>') + '</section>';
+}
+applyFriday();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { flush(); return; }
+  applyFriday();
   if (rollover()) render();
   checkReminders();
 });
@@ -1630,6 +1675,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   setTimeout(showRemBar, 6000);
 })();
 setInterval(() => {
+  applyFriday();
   checkReminders();
   if (rollover()) { render(); return; }
   if (currentTab === 'home' && !query && !$('.sheet')) renderHome();

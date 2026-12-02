@@ -1,8 +1,9 @@
 /* Service Worker — تطبيق الأذكار
    - ملفات HTML و Manifest: استراتيجية Stale-While-Revalidate (فتح فوري 0ms مع التحديث بالخلفية).
    - الخطوط والأيقونات الثابتة: استراتيجية Cache-First لتوفير استهلاك الشبكة.
+   - عند تغيّر index.html على السيرفر يُرسل الـ SW رسالة للصفحة فيظهر شريط «تم تحديث التطبيق» (بدون رفع رقم الإصدار).
    - إدارة الإصدارات: حذف أي كاش قديم لا يطابق الإصدار الحالي مع الحفاظ على 'azkar-quran-v1'. */
-const CACHE = 'azkar-app-v3';
+const CACHE = 'azkar-app-v4';
 
 const REQUIRED = ['./', './index.html', './manifest.json'];
 
@@ -51,6 +52,16 @@ self.addEventListener('activate', event => {
   })());
 });
 
+/* الصفحة الجديدة قد لا تكون قد سُجّلت كـ client لحظة اكتشاف الفرق، فنكرر الرسالة لبضع ثوانٍ (إظهار الشريط لا يتأثر بالتكرار) */
+let docGen = 0;   /* رقم آخر تنقّل: إذا فُتحت/أُعيد تحميل الصفحة تتوقف الرسائل القديمة */
+async function notifyUpdate(gen) {
+  for (let i = 0; i < 16 && gen === docGen; i++) {
+    const list = await self.clients.matchAll({ type:'window', includeUncontrolled:true });
+    list.forEach(c => c.postMessage({ type:'update' }));
+    await new Promise(r => setTimeout(r, 500));
+  }
+}
+
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
@@ -61,6 +72,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
+  const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   const isStaticAsset = /\/(fonts|icons)\//.test(url.pathname) || 
                         /\.(woff2?|ttf|png|jpg|jpeg|svg|ico|webp)$/i.test(url.pathname);
 
@@ -81,10 +93,16 @@ self.addEventListener('fetch', event => {
     }
 
     // 2. Stale-While-Revalidate للـ HTML والـ manifest
+    const gen = req.mode === 'navigate' ? ++docGen : docGen;
+    const before = (cached && isDoc) ? cached.clone() : null;   /* نسخة للمقارنة قبل أن يستهلك المتصفح الرد المخزّن */
     const fetchPromise = fetch(req, { cache: 'no-cache' })
-      .then(fresh => {
+      .then(async fresh => {
         if (fresh && fresh.ok) {
+          const copy = fresh.clone();
           cache.put(req, fresh.clone()).catch(() => {});
+          if (before) {   /* لو اختلفت الصفحة عن المخزّنة: أبلغ الصفحة المفتوحة بوجود تحديث */
+            try { if ((await before.text()) !== (await copy.text())) await notifyUpdate(gen); } catch (e) {}
+          }
         }
         return fresh;
       })

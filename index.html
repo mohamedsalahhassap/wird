@@ -10,7 +10,7 @@
 <meta property="og:description" content="أذكار الصباح والمساء والنوم وبعد الصلاة، والقرآن الكريم بالتفسير والتلاوة، ومواقيت الصلاة، وتعمل بدون إنترنت.">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://mohamedsalahhassap.github.io/wird/">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="https://mohamedsalahhassap.github.io/wird/icons/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -146,11 +146,6 @@ main{padding:12px var(--gut) 10px;max-width:780px;margin:0 auto;outline:none}
 .hero .date{font-size:.86rem;opacity:.9}.hero .lbl{font-size:.9rem;opacity:.9;margin-top:.6rem}.hero .nm{font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);font-weight:700;line-height:1.3}
 .hero .row{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}.hero .tm{font-size:1.15rem;font-weight:600}.hero .in{font-size:.95rem;opacity:.95}
 .hero .loc{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;background:rgba(255,255,255,.18);border:none;color:inherit;border-radius:.7rem;padding:.35rem .75rem;font-size:.82rem;cursor:pointer}
-.qs{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.qs button{border:1px solid var(--border);background:var(--soft);border-radius:1rem;padding:.8rem;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:.45rem}
-.qs button.now{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 30%,transparent)}
-.qs button svg{width:1.6rem;height:1.6rem;box-sizing:content-box;padding:.5rem;border-radius:.85rem;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)}.qs button.now svg{background:var(--primary);color:var(--on-primary)}.qs button.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:.8rem}.qs button.wide svg{flex:none}.qs button.wide b,.qs button.wide small{display:block}
-.qs b{font-size:1rem}.qs small{color:var(--muted);font-size:.8rem}
 .home h3{margin:0 0 .7rem;font-size:1rem;color:var(--primary)}
 .plist{list-style:none;margin:0;padding:0}.plist li{display:flex;justify-content:space-between;padding:.55rem .6rem;border-radius:.7rem;font-size:1rem}.plist li.on{background:var(--soft);font-weight:700;color:var(--primary)}.plist li b{font-weight:600}
 .daily .txt{font-family:'Amiri','Cairo',serif;font-size:clamp(1.25rem,1.1rem + .6vw,1.7rem);line-height:2.1;margin:0 0 .5rem;white-space:pre-line}.daily .ref{color:var(--muted);font-size:.82rem}
@@ -251,6 +246,14 @@ svg .f{fill:currentColor;fill-opacity:.16;stroke:none}
 .fri-banner{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:1.2rem;padding:.8rem 1rem;box-shadow:var(--shadow)}
 .fri-t{font-weight:700;color:var(--accent);font-size:1.05rem}.fri-s{margin-top:.3rem;line-height:1.8;font-size:.9rem}
 .fri-b{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap}.fri-b .btn{flex:1;min-width:9rem}
+
+/* ===== تحسينات الاستخدام ===== */
+.wird .wird-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wird-ok{font-size:.76rem;font-weight:700;color:var(--done-1);background:color-mix(in srgb,var(--done-1) 14%,transparent);border-radius:999px;padding:.2rem .65rem}
+.wird-restart{display:inline-block;margin-top:.45rem;border:none;background:var(--primary);color:var(--on-primary);border-radius:.7rem;padding:.4rem .9rem;font-weight:700;font-size:.85rem;cursor:pointer}
+.read-fab{position:fixed;left:14px;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);z-index:30;border:none;border-radius:999px;padding:.6rem 1rem;font-weight:700;font-size:.88rem;background:var(--primary);color:var(--on-primary);box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}.read-fab[hidden]{display:none}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;text-align:right;border:none;border-radius:1.1rem;padding:.9rem 1rem;margin:0 0 12px;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);box-shadow:var(--shadow)}
+.cont b{display:block;font-size:1.05rem}.cont small{opacity:.9;font-size:.82rem}.cont.done{justify-content:flex-start;cursor:default;background:var(--soft);color:var(--text);font-weight:700;box-shadow:none}
 </style>
 </head>
 <body>
@@ -471,7 +474,7 @@ function loadCfg() {
   const c = store.get(CKEY, {}) || {};
   const d = CITIES[0];
   const loc = c.loc && isFinite(c.loc.lat) && isFinite(c.loc.lng) ? c.loc : { name:d.name, lat:d.lat, lng:d.lng, tz:d.tz, idx:d.i };
-  return { loc, method: METHODS[c.method] ? c.method : d.m, fs: ['sm','md','lg','xl'].includes(c.fs) ? c.fs : 'md', reciter: RECITERS[c.reciter] ? c.reciter : 'afasy', hj: [-1, 0, 1].includes(c.hj) ? c.hj : 0, rem: loadRem(c.rem) };
+  return { loc, method: METHODS[c.method] ? c.method : d.m, fs: ['sm','md','lg','xl'].includes(c.fs) ? c.fs : 'md', reciter: RECITERS[c.reciter] ? c.reciter : 'afasy', hj: [-1, 0, 1].includes(c.hj) ? c.hj : 0, rem: loadRem(c.rem), pre: c.pre === true };
 }
 const REM_DEF = { m:{ on:true, t:'06:00' }, e:{ on:true, t:'17:30' }, w:{ on:false, t:'21:00' } };
 function loadRem(r) {
@@ -623,10 +626,11 @@ function fmtTime(h) {
   const hh = Math.floor(total / 60), mm = total % 60;
   return (hh % 12 || 12) + ':' + pad(mm) + ' ' + (hh >= 12 ? 'م' : 'ص');
 }
-function fmtIn(h) {
-  const mins = Math.max(1, Math.ceil(h * 60));
-  const hr = Math.floor(mins / 60), mn = mins % 60;
-  if (!hr) return mn + ' دقيقة'; return hr + ' س' + (mn ? ' و ' + mn + ' د' : '');
+function fmtIn(h) {   /* الوقت المتبقي: ساعات ودقائق، وفي آخر ساعة دقائق وثوانٍ */
+  const s = Math.max(1, Math.ceil(h * 3600));
+  const hr = Math.floor(s / 3600), mn = Math.floor(s % 3600 / 60), sc = s % 60;
+  if (hr) return hr + ' س' + (mn ? ' و ' + mn + ' د' : '');
+  return mn ? mn + ' د و ' + sc + ' ث' : sc + ' ث';
 }
 function nextPrayer() {
   const { z, t } = prayerToday();
@@ -692,9 +696,31 @@ async function showReminder(k) {
     } catch (e) {}
   }
 }
+/* إشعار فوري: تنبيه داخل التطبيق إن كان ظاهراً، وإشعار نظام إن كان في الخلفية */
+async function notifyNow(title, body, tag, go) {
+  if (!document.hidden) { toast('🔔 ' + title + '، ' + body); vibrate(20); return; }
+  if (notifOK() && 'serviceWorker' in navigator) {
+    try { const reg = await navigator.serviceWorker.ready; await reg.showNotification(title, { body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag, lang:'ar', dir:'rtl', data:{ go:go || '' } }); } catch (e) {}
+  }
+}
+/* تنبيه قبل الأذان بعشر دقائق (اختياري): يعمل والتطبيق مفتوح أو في الخلفية */
+const PRE_MIN = 10, PRE_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+const minTxt = n => n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتين' : toAr(n) + ' دقائق';
+function checkPre() {
+  if (!cfg.pre) return;
+  let z, t; try { ({ z, t } = prayerToday()); } catch (e) { return; }
+  const f = remFired();
+  for (const k of PRE_KEYS) {
+    const mins = (t[k] - z.h) * 60;
+    if (!isFinite(mins) || mins <= 0 || mins > PRE_MIN || f['pre-' + k] === today()) continue;
+    f['pre-' + k] = today(); store.set(REM_KEY, f);
+    notifyNow('اقترب أذان ' + PRAYER_NAMES[k], 'بعد ' + minTxt(Math.ceil(mins)), 'pre-' + k, '');
+  }
+}
 function checkReminders() {
   if (!cfg.rem.on) return;
   const now = new Date();
+  checkPre();
   for (const k of ['m','e','w']) {
     if (remDue(k, now)) {
       const f = remFired(); f[k] = today(); store.set(REM_KEY, f);
@@ -721,6 +747,29 @@ async function registerPeriodic() {
     else await reg.periodicSync.unregister('wird-remind');
   } catch (e) {}
 }
+/* فحص الإشعارات: يوضّح بالضبط لماذا قد لا تصل التنبيهات على هذا الجهاز */
+async function remDiagnose(title, body) {
+  const box = $('#remDiag'), lines = [];
+  const add = (good, txt) => lines.push((good ? '✅ ' : '⚠️ ') + txt);
+  const supported = typeof Notification !== 'undefined';
+  add(supported, supported ? 'المتصفح يدعم الإشعارات' : (isIOS && !isStandalone() ? 'على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً ثم أعد الفحص' : 'المتصفح لا يدعم الإشعارات، فسيظهر التذكير داخل التطبيق فقط'));
+  if (supported) {
+    let perm = Notification.permission;
+    if (perm === 'default') { try { perm = await Notification.requestPermission(); } catch (e) {} }
+    add(perm === 'granted', perm === 'granted' ? 'إذن الإشعارات ممنوح' : perm === 'denied' ? 'الإشعارات محظورة: فعّلها من إعدادات الموقع أو التطبيق في المتصفح والنظام' : 'لم يُمنح إذن الإشعارات بعد');
+    let reg = null; try { reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.getRegistration() : null; } catch (e) {}
+    add(!!reg, reg ? 'خدمة الخلفية تعمل' : 'خدمة الخلفية غير مفعّلة (افتح التطبيق مرة أخرى بعد التثبيت)');
+    add(!!(reg && reg.periodicSync), reg && reg.periodicSync ? 'التذكير بعد إغلاق التطبيق مدعوم على جهازك' : 'التذكير بعد إغلاق التطبيق غير مدعوم هنا، فيصل والتطبيق مفتوح أو في الخلفية فقط');
+    if (perm === 'granted' && reg) {
+      try {
+        await reg.showNotification(title, { body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:'wird-test', lang:'ar', dir:'rtl', data:{ go:'' } });
+        lines.push('🔔 أُرسل إشعار تجريبي. إن لم يظهر فالإشعارات مقفولة لهذا التطبيق من إعدادات النظام، أو أن توفير الطاقة يمنعها.');
+        registerPeriodic(); syncRem();
+      } catch (e) { add(false, 'تعذّر إرسال الإشعار التجريبي'); }
+    }
+  }
+  const b = $('#remDiag') || box; if (b) b.innerHTML = lines.map(l => '<div>' + esc(l) + '</div>').join('');
+}
 function remStatus() {
   if (typeof Notification === 'undefined') return isIOS && !isStandalone() ? 'على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً (زر المشاركة ← إضافة إلى الشاشة الرئيسية) ثم فعّل التذكيرات.' : 'متصفحك لا يدعم الإشعارات، فسيظهر التذكير داخل التطبيق فقط وهو مفتوح.';
   if (Notification.permission === 'denied') return 'الإشعارات محظورة لهذا الموقع من إعدادات المتصفح. فعّلها من هناك، وإلى ذلك سيظهر التذكير داخل التطبيق وهو مفتوح.';
@@ -746,7 +795,7 @@ function showRemBar() {
   $('#remBarNo').onclick = () => { cfg.rem.askedAt = Date.now(); saveCfg(); bar.remove(); };
 }
 function remBoxHTML() {
-  const rows = cfg.rem.on ? ['m','e','w'].map(k => `<div class="rem-row"><label><input type="checkbox" data-rem="${k}" ${cfg.rem.items[k].on ? 'checked' : ''}> ${REMS[k].name}</label><input type="time" data-remt="${k}" value="${cfg.rem.items[k].t}" aria-label="موعد ${REMS[k].name}"></div>`).join('') + '<button class="btn ghost" data-act="rem-test">🔔 جرّب إشعاراً الآن</button>' : '';
+  const rows = cfg.rem.on ? ['m','e','w'].map(k => `<div class="rem-row"><label><input type="checkbox" data-rem="${k}" ${cfg.rem.items[k].on ? 'checked' : ''}> ${REMS[k].name}</label><input type="time" data-remt="${k}" value="${cfg.rem.items[k].t}" aria-label="موعد ${REMS[k].name}"></div>`).join('') + '<label class="tgl"><input type="checkbox" id="preOn" ' + (cfg.pre ? 'checked' : '') + '> تنبيه قبل الأذان بعشر دقائق</label><button class="btn ghost" data-act="rem-test">🔔 فحص الإشعارات</button><div class="hint" id="remDiag"></div>' : '';
   return `<label class="tgl"><input type="checkbox" id="remOn" ${cfg.rem.on ? 'checked' : ''}> تفعيل التذكيرات</label>${rows}<p class="hint">${remStatus()}</p><p class="hint">وسينبّهك التطبيق تلقائياً إن فاتك الوِرد يومين متتاليين أو أكثر.</p>`;
 }
 function gotoTarget(go) {
@@ -821,8 +870,11 @@ function render() {
 }
 
 function renderAzkarHub() {
-  const auto = autoTab();
-  $('#main').innerHTML = `<div class="sec-head"><h2>الأذكار</h2></div><div class="hub">${DATA.map(s => {
+  const auto = autoTab(), cs = DATA.find(x => x.id === auto), cp = cs ? secProgress(cs.id) : null;
+  const cont = !cs ? '' : cp.done >= cp.total
+    ? `<div class="cont done">✓ تم إتمام ${esc(cs.title)}</div>`
+    : `<button class="cont" data-act="cont-azkar" data-id="${cs.id}"><span><b>متابعة ${esc(cs.title)}</b><small>${cp.done} من ${cp.total}${cp.done ? ' · من حيث توقفت' : ''}</small></span><span>◂</span></button>`;
+  $('#main').innerHTML = `<div class="sec-head"><h2>الأذكار</h2></div>${cont}<div class="hub">${DATA.map(s => {
     const p = secProgress(s.id), pct = p.total ? p.done / p.total * 100 : 0;
     return `<button data-act="tab" data-id="${s.id}" class="${auto === s.id ? 'now' : ''}">${svg(s.icon)}<span class="hub-t"><b>${esc(s.title)}</b><small>${p.done} من ${p.total}${auto === s.id ? ' · الآن' : ''}</small><i class="hub-bar"><u style="width:${pct}%"></u></i></span></button>`;
   }).join('')}</div>`;
@@ -920,6 +972,7 @@ function renderQuran() {
       ${!activeJuz && id !== 1 && id !== 9 ? `<div class="quran-basmala">${BASMALA}</div>` : ''}
       <div class="quran-text" id="quranText"></div>
       ${activeJuz ? '<div class="juz-end" id="juzEnd" hidden><button class="btn" data-act="wird-finish">✓ أتممت الجزء</button></div>' : ''}
+      <button class="read-fab" id="readFab" data-act="read-fab" hidden></button>
     </div>`;
     syncAudio();
     if (activeJuz) loadJuz(activeJuz, true); else loadSurah(id, true);
@@ -1004,6 +1057,24 @@ function restoreAyah(id) {
 
 /* تتبّع موضع القراءة: أول آية ظاهرة تحت الشريط (بحث ثنائي، بدون إعادة تخطيط مكلفة) */
 let trackQueued = false, saveTimer = null;
+let fabBack = null;   /* الموضع الذي قفزت منه إلى أول الجزء، للعودة إليه بزر «موضعي» */
+function visiblePos() {
+  if (!ayahEls.length) return null;
+  const hdr = $('.hdr'), line = (hdr ? hdr.offsetHeight : 48) + 64;
+  let lo = 0, hi = ayahEls.length - 1, ans = hi;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (ayahEls[mid].getBoundingClientRect().bottom > line) { ans = mid; hi = mid - 1; } else lo = mid + 1; }
+  return { id:+ayahEls[ans].dataset.s || activeSurah, n:+ayahEls[ans].dataset.n };
+}
+function updateFab() {
+  const f = $('#readFab'); if (!f) return;
+  f.hidden = !(fabBack || window.scrollY > 700);
+  f.textContent = fabBack ? '⇩ موضعي' : (activeJuz ? '⇧ أول الجزء' : '⇧ أول السورة');
+}
+function readFab() {
+  if (fabBack) { const p = fabBack; fabBack = null; scrollToAyah(p.id, p.n); }
+  else { fabBack = visiblePos(); window.scrollTo({ top:0, behavior:'smooth' }); }
+  updateFab();
+}
 function trackReading() {
   if (currentTab !== 'quran' || !activeSurah || query || !ayahEls.length) return;
   const hdr = $('.hdr'), line = (hdr ? hdr.offsetHeight : 48) + 64;
@@ -1013,6 +1084,7 @@ function trackReading() {
     if (ayahEls[mid].getBoundingClientRect().bottom > line) { ans = mid; hi = mid - 1; } else lo = mid + 1;
   }
   const n = +ayahEls[ans].dataset.n, id = +ayahEls[ans].dataset.s || activeSurah;
+  if (fabBack) return;                                       /* أثناء «أول الجزء» لا يتغيّر موضعك المحفوظ */
   if (activeJuz) {                                          /* قراءة الورد تُحفظ في موضع الورد فقط */
     const w = state.wird;
     if (w.act !== today()) { w.act = today(); clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400); setTimeout(() => { try { syncRem(); } catch (e) {} }, 900); }
@@ -1027,7 +1099,7 @@ function trackReading() {
 }
 window.addEventListener('scroll', () => {
   if (trackQueued || currentTab !== 'quran' || !activeSurah) return;
-  trackQueued = true; requestAnimationFrame(() => { trackQueued = false; trackReading(); });
+  trackQueued = true; requestAnimationFrame(() => { trackQueued = false; trackReading(); updateFab(); });
 }, { passive:true });
 const flush = () => { clearTimeout(saveTimer); saveState(); };
 window.addEventListener('pagehide', flush);
@@ -1040,7 +1112,7 @@ let pendingTab = null;
 let sheetClosing = false;
 
 function leaveSurahCleanup() {
-  flush(); stopPlayback();
+  flush(); stopPlayback(); fabBack = null;
   activeSurah = null; activeJuz = 0; ayahEls = []; ayahMap = new Map(); loadToken++;
 }
 function applyNav(st) {
@@ -1227,7 +1299,6 @@ async function downloadQuran(silent) {
       state.tafsirOffline = true; saveState();
     }
     set('✓ تم تحميل المصحف والتفسير، ويعملان الآن دون إنترنت');
-    if (silent) toast('تم تحميل المصحف والتفسير ✓ يعملان الآن دون إنترنت');
   } catch (e) {
     set(step === 'tafsir' ? 'تم تحميل المصحف، لكن تعذر تحميل التفسير. حاول مرة أخرى.' : 'تعذر التحميل. تأكد من الاتصال وحاول مرة أخرى.');
     const btn = $('#dlBtn'); if (btn) btn.disabled = false;
@@ -1273,41 +1344,43 @@ function hijriStr() {
   } catch (e) { return ''; }
 }
 
+/* رسالة التأخّر: عادية حتى ١٤ يوماً، وبعدها رسالة ألطف مع زر «ابدأ من جديد» */
+function wirdMissHTML() {
+  if (!wirdLate()) return '';
+  const w = state.wird;
+  if (wirdMissed() > WIRD_MISS_MAX) return `<div class="wird-miss">طال الغياب عن الوِرد، والعودة دائماً ممكنة 🤍 تكفي صفحات قليلة من الجزء ${JUZ_NAMES[w.juz - 1]}.<br><button class="wird-restart" data-act="wird-restart">ابدأ من جديد</button></div>`;
+  return `<div class="wird-miss">فاتك الوِرد ${missTxt(wirdMissed())} 🤍 ارجع من الجزء ${JUZ_NAMES[w.juz - 1]} ولو بصفحات قليلة، فأحبّ الأعمال إلى الله أدومها وإن قلّ.</div>`;
+}
 function wirdCard() {
   const w = state.wird, r = juzRange(w.juz), n = wirdToday();
   const pct = Math.round((w.juz - 1) / 30 * 100);
   return `<section class="card span2 wird">
-    <div class="wird-top"><h3>وِرد اليوم</h3><span class="wird-pill">الجزء ${toAr(w.juz)} من ٣٠</span></div>
+    <div class="wird-top"><h3>وِرد اليوم</h3><span class="wird-tags">${w.act === today() || n ? '<span class="wird-ok">✓ قرأت اليوم</span>' : ''}<span class="wird-pill">الجزء ${toAr(w.juz)} من ٣٠</span></span></div>
     <div class="wird-juz">الجزء ${JUZ_NAMES[w.juz - 1]}</div>
     <div class="wird-rng">من سورة ${esc(SURAHS[r.s - 1])} · آية ${toAr(r.a)}<br>إلى سورة ${esc(SURAHS[r.es - 1])} · آية ${toAr(r.ea)}</div>
     <div class="wird-bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="${w.juz - 1}"><i style="width:${pct}%"></i></div>
-    ${wirdLate() ? `<div class="wird-miss">فاتك الوِرد ${missTxt(wirdMissed())} 🤍 ارجع من الجزء ${JUZ_NAMES[w.juz - 1]} ولو بصفحات قليلة، فأحبّ الأعمال إلى الله أدومها وإن قلّ.</div>` : ''}
+    ${wirdMissHTML()}
     <div class="wird-btns"><button class="btn" data-act="wird-read">📖 ابدأ القراءة</button><button class="btn ghost" data-act="wird-done">✓ أتممت الجزء</button></div>
     ${n || w.khatmas || (w.hist && w.hist.length) ? `<div class="wird-foot"><span>${n ? `أتممت اليوم ${toAr(n)} ${n === 1 ? 'جزءًا' : 'أجزاء'} ✨` : ''}${w.khatmas ? `${n ? ' · ' : ''}ختمات: ${toAr(w.khatmas)}` : ''}</span>${w.hist && w.hist.length ? '<button class="wird-undo" data-act="wird-undo">تراجع ← الجزء ' + toAr(w.hist[w.hist.length - 1].juz) + '</button>' : ''}</div>` : ''}
   </section>`;
 }
 function renderHome() {
-  const nx = nextPrayer(); const cur = currentPeriod(); const auto = autoTab();
+  const nx = nextPrayer(); const cur = currentPeriod();
   const dateStr = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date());
   const t = nx.t, hj = hijriStr();
   const day = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 864e5);
   const dd = DAILY[day % DAILY.length];
-  const qs = DATA.filter(s => ['morning', 'evening'].includes(s.id)).map(s => {
-    const p = secProgress(s.id);
-    return `<button data-act="tab" data-id="${s.id}" class="${auto === s.id ? 'now' : ''}${s.id === 'prayer' ? ' wide' : ''}">${svg(s.icon, 'width="26" height="26"')}<b>${esc(s.title)}</b><small>${p.done} من ${p.total}${auto === s.id ? ' · الآن' : ''}</small></button>`;
-  }).join('');
   const lr = state.lastRead;
   $('#main').innerHTML = `<div class="home">
     ${fridayBannerHTML()}
     <section class="card hero span2">
       <div class="date">${esc(dateStr)}</div>${hj ? `<div class="date">${esc(hj)}</div>` : ''}
       <div class="lbl">${nx.key === 'sunrise' ? 'الحدث القادم' : 'الصلاة القادمة'}</div>
-      <div class="row"><div class="nm">${PRAYER_NAMES[nx.key]}</div><div class="tm">${fmtTime(nx.at)}</div><div class="in">بعد ${fmtIn(nx.inH)}</div></div>
+      <div class="row"><div class="nm">${PRAYER_NAMES[nx.key]}</div><div class="tm">${fmtTime(nx.at)}</div><div class="in" id="nxIn" data-k="${nx.key}">بعد ${fmtIn(nx.inH)}</div></div>
       <button class="loc" data-act="settings">📍 ${esc(cfg.loc.name)}</button>
     </section>
     ${lr ? `<button class="resume span2" data-act="resume"><span><b>متابعة القراءة</b><small>سورة ${esc(SURAHS[lr.surah - 1])} · آية ${toAr(lr.ayah)}</small></span><span>📖</span></button>` : ''}
     ${wirdCard()}
-    <section class="card span2"><h3>ابدأ أذكارك</h3><div class="qs">${qs}</div></section>
     <section class="card"><h3>مواقيت الصلاة</h3>
       <ul class="plist">${PRAYER_ORDER.map(k => `<li class="${cur === k ? 'on' : ''}"><span>${PRAYER_NAMES[k]}</span><b>${fmtTime(t[k])}</b></li>`).join('')}</ul>
     </section>
@@ -1383,6 +1456,8 @@ document.addEventListener('click', e => {
     case 'back-quran':
       if (navDepth === 2) history.back(); else applyNav({ t:'quran', s:0 });
       break;
+    case 'read-fab': readFab(); break;
+    case 'cont-azkar': setTab(b.dataset.id); setTimeout(() => { const c = $('.list .card:not(.done)'); if (c) c.scrollIntoView({ block:'center', behavior:'smooth' }); }, 80); break;
     case 'toggle-audio': if (activeSurah) toggleAudio(activeSurah); break;
     case 'q-font': {
       const order = ['sm','md','lg','xl'];
@@ -1405,6 +1480,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'wird-done': wirdComplete(); render(); break;
+    case 'wird-restart': state.wird.act = today(); saveState(); try { syncRem(); } catch (e) {} render(); toast('بسم الله، نبدأ من جديد 🌿'); break;
     case 'wird-finish': wirdComplete(); setTab('home'); break;
     case 'wird-undo': {
       const w = state.wird, u = Array.isArray(w.hist) ? w.hist.pop() : null; if (!u) break;
@@ -1449,12 +1525,7 @@ document.addEventListener('click', e => {
       $$('.seg [data-act="fs"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === cfg.fs)));
       break;
     case 'geo': useMyLocation(); break;
-    case 'rem-test': {
-      if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.ready.then(reg => reg.showNotification('وِرد', { body:'هكذا سيصلك التذكير، تقبّل الله طاعتك', icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:'wird-test', lang:'ar', dir:'rtl', data:{ go:'' } })).then(() => toast('أُرسل إشعار تجريبي')).catch(() => toast('تعذّر إرسال الإشعار'));
-      } else toast('فعّل إذن الإشعارات أولاً من المتصفح');
-      break;
-    }
+    case 'rem-test': remDiagnose('وِرد', 'هكذا سيصلك التذكير، تقبّل الله طاعتك'); break;
     case 'dl-quran': downloadQuran(false); break;
     case 'install-open': installApp(); break;
     case 'install-later': store.set('azkar_install_dismiss', Date.now()); closeSheet(); $('#installBtn').hidden = true; break;
@@ -1477,6 +1548,8 @@ document.addEventListener('change', e => {
     cfg.method = t.value; pcache.key = ''; saveCfg(); if (currentTab === 'home' && !query) renderHome();
   } else if (t.id === 'reciterSel' && RECITERS[t.value]) {
     cfg.reciter = t.value; saveCfg(); stopPlayback();
+  } else if (t.id === 'preOn') {
+    cfg.pre = t.checked; saveCfg(); if (t.checked) setTimeout(checkReminders, 300);
   } else if (t.id === 'remOn') {
     cfg.rem.on = t.checked; cfg.rem.chosen = true;
     { const rb = $('#remBar'); if (rb) rb.remove(); }
@@ -1667,13 +1740,26 @@ document.addEventListener('visibilitychange', () => {
   if (rollover()) render();
   checkReminders();
 });
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.go) gotoTarget(e.data.go); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+  if (!e.data) return;
+  if (e.data.type === 'update') $('#updateBar').hidden = false;   /* وصلت نسخة أحدث من الصفحة في الخلفية */
+  else if (e.data.go) gotoTarget(e.data.go);
+});
 (function () {
   let go = ''; try { go = new URLSearchParams(location.search).get('go') || ''; } catch (e) {}
   if (go) { try { history.replaceState(history.state, '', location.pathname); } catch (e) {} setTimeout(() => gotoTarget(go), 100); }
   setTimeout(() => { checkReminders(); syncRem(); registerPeriodic(); }, 1500);
   setTimeout(showRemBar, 6000);
 })();
+/* العدّاد التنازلي الحي للصلاة القادمة (كل ثانية والرئيسية ظاهرة) */
+function tickCountdown() {
+  if (document.hidden || currentTab !== 'home' || query) return;
+  const el = $('#nxIn'); if (!el) return;
+  const nx = nextPrayer();
+  if (nx.key !== el.dataset.k) { if (!$('.sheet')) renderHome(); return; }   /* دخل وقت صلاة جديدة */
+  el.textContent = 'بعد ' + fmtIn(nx.inH);
+}
+setInterval(tickCountdown, 1000);
 setInterval(() => {
   applyFriday();
   checkReminders();
